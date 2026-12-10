@@ -225,7 +225,7 @@ public class TooltipPacketAdapter {
      */
     private void schedulePostTransitionRefresh(@Nonnull UUID playerUuid) {
         try {
-            HytaleServer.SCHEDULED_EXECUTOR.schedule(() -> {
+            HytaleServer.get().getTaskScheduler().schedule(() -> {
                 try {
                     refreshPlayer(playerUuid);
                 } catch (Exception e) {
@@ -1622,11 +1622,7 @@ public class TooltipPacketAdapter {
                                          @Nonnull Map<Integer, com.hypixel.hytale.protocol.ItemQuality> qualities) {
         try {
             com.hypixel.hytale.protocol.packets.assets.UpdateItemQualities packet =
-                    new com.hypixel.hytale.protocol.packets.assets.UpdateItemQualities();
-            packet.type = UpdateType.AddOrUpdate;
-            packet.maxId = com.hypixel.hytale.server.core.asset.type.item.config.ItemQuality
-                    .getAssetMap().getNextIndex();
-            packet.itemQualities = qualities;
+                    new com.hypixel.hytale.protocol.packets.assets.UpdateItemQualities(UpdateType.AddOrUpdate, qualities);
             playerRef.getPacketHandler().writeNoCache(packet);
         } catch (Exception e) {
             LOGGER.atWarning().log("Failed to send UpdateItemQualities: " + e.getMessage());
