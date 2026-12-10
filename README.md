@@ -2,7 +2,7 @@
 
 > A library mod for **Hytale** that enables dynamic, per-item tooltips.
 
-Version 1.6.3 targets Hytale 0.7 (`0.7.0-pre.5` and newer, tested against `0.7.4`).
+This build of DynamicTooltipsLib targets Hytale 0.8.0.
 
 **DynamicTooltipsLib** overcomes Hytale's static tooltip limitation by transparently creating virtual item definitions. This allows two items of the same type (e.g., two Iron Swords) to display completely different descriptions, based on their metadata, NBT, or external state.
 
